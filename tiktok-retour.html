@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Roost Up · Connexion TikTok</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Connexion TikTok</h1>
+<p class="meta">Roost Up · Manticore Studio</p>
+<p id="msg">Autorisation reçue. Copie le code ci-dessous et colle-le dans le terminal qui l'attend.</p>
+<p><code id="code" style="word-break:break-all"></code></p>
+<p><button id="copier" type="button">Copier le code</button></p>
+<nav><a href="app/">Roost Up</a> · <a href="./">Confidentialité</a> · <a href="conditions.html">Conditions d'utilisation</a></nav>
+</main>
+<script>
+const p = new URLSearchParams(location.search);
+const code = p.get('code'), etat = p.get('state'), erreur = p.get('error');
+const el = document.getElementById('code');
+if (erreur) {
+  document.getElementById('msg').textContent = 'TikTok a refusé l’autorisation : ' + (p.get('error_description') || erreur);
+  document.getElementById('copier').hidden = true;
+} else if (code) {
+  el.textContent = code + ' ' + (etat || '');
+  document.getElementById('copier').onclick = () => navigator.clipboard.writeText(el.textContent);
+} else {
+  document.getElementById('msg').textContent = 'Pas de code dans l’adresse.';
+  document.getElementById('copier').hidden = true;
+}
+history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
